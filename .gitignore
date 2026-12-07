@@ -1,0 +1,15 @@
+
+# Exclude local database credentials
+/config/db.php
+
+# Exclude email logs containing potentially private information
+/api/last_email_sent.txt
+
+# Exclude environment and secret files
+.env
+.env.*
+!.env.example
+
+# Exclude Windows system files
+Thumbs.db
+.DS_Store
