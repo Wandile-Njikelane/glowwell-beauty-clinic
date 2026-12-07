@@ -1,0 +1,271 @@
+/* =====================================================================
+   GlowWell Beauty Clinic — one stylesheet for every page.
+   Colours are defined once below; change a variable to restyle the site.
+   ===================================================================== */
+
+:root {
+  /* Brand */
+  --brand:        #8b5cf6;   /* main purple: header, buttons, highlights */
+  --brand-dark:   #6d28d9;   /* headings, hover */
+  --brand-light:  #c4b5fd;   /* hero gradient */
+  --brand-soft:   #f3f0fb;   /* tinted backgrounds: table heads, tiles */
+  --brand-line:   #ede9fe;   /* subtle purple borders */
+  --brand-border: #ddd6fe;
+
+  /* Neutrals */
+  --bg:           #faf7f2;
+  --surface:      #ffffff;
+  --text:         #333333;
+  --muted:        #666666;
+  --line:         #eeeeee;
+  --input-border: #cccccc;
+  --grey-btn:     #e5e7eb;
+
+  /* Feedback */
+  --danger:       #dc2626;
+  --danger-dark:  #b91c1c;
+  --error-bg:     #fee2e2;
+  --error-text:   #991b1b;
+  --success-bg:   #d1fae5;
+  --success-text: #065f46;
+  --tick:         #2ecc71;
+
+  /* Shape */
+  --radius:       8px;
+  --shadow:       0 2px 8px rgba(0, 0, 0, .06);
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: var(--text); }
+a { color: var(--brand-dark); }
+h1, h2 { color: var(--brand-dark); margin-bottom: 1rem; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.25rem; }
+.muted { color: var(--muted); }
+/* Make the HTML "hidden" attribute win over rules like label { display: block } */
+[hidden] { display: none !important; }
+
+/* ---------- Header ---------- */
+.site-header {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;
+  background: var(--brand); color: #fff; padding: 1rem 2rem;
+}
+.site-header .logo { color: #fff; font-size: 1.4rem; font-weight: bold; text-decoration: none; }
+.site-header nav a { color: #fff; margin-left: 1rem; text-decoration: none; font-weight: 500; }
+.site-header nav a:hover { text-decoration: underline; }
+.site-header .user { margin-left: 1rem; opacity: .85; }
+.site-footer { text-align: center; padding: 1rem; background: var(--text); color: var(--line); margin-top: 2rem; }
+
+/* ---------- Page containers ---------- */
+.container, section.card {
+  max-width: 1000px; margin: 1.5rem auto; padding: 1.5rem;
+  background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.container.wide   { max-width: 1100px; }   /* dashboard, customers */
+section.card.narrow { max-width: 800px; min-height: 400px; }   /* my bookings */
+.section-gap  { margin-top: 2rem; }        /* space above a new section heading */
+/* Heading with a button on the right, e.g. "My Bookings   + Book another appointment" */
+.page-title { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.page-title h2 { margin-bottom: 0; }
+.main-content .page-title { border-bottom: 2px solid var(--line); padding-bottom: 10px; }
+.main-content .page-title h2 { border-bottom: 0; padding-bottom: 0; }
+.form-footer  { margin-top: 1rem; }        /* links under a form, e.g. "Forgot your password?" */
+
+/* ---------- Forms ---------- */
+label { display: block; margin: .6rem 0; font-weight: 500; }
+input, select, textarea {
+  width: 100%; padding: .55rem; margin-top: .25rem;
+  border: 1px solid var(--input-border); border-radius: 6px; font-size: 1rem;
+}
+input.invalid { border-color: var(--danger); background: #fef2f2; }
+.field-error { display: block; color: var(--error-text); font-size: .85rem; margin-top: .25rem; font-weight: normal; }
+.toolbar { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; margin-bottom: 1rem; }
+.toolbar label { flex: 1 1 160px; margin: 0; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block; background: var(--brand); color: #fff; border: none;
+  padding: .6rem 1.2rem; border-radius: 6px; cursor: pointer; text-decoration: none;
+  margin-top: 1rem; font-size: 1rem;
+}
+.btn:hover        { background: var(--brand-dark); }
+.btn.secondary    { background: var(--grey-btn); color: var(--text); }
+.btn.secondary:hover { background: #d1d5db; }
+.btn.danger       { background: var(--danger); }
+.btn.danger:hover { background: var(--danger-dark); }
+.btn.small        { padding: .3rem .7rem; font-size: .85rem; margin: 0; }
+
+/* ---------- Messages ---------- */
+.success { color: var(--success-text); background: var(--success-bg); padding: .6rem; border-radius: 6px; margin: .5rem 0; }
+.error   { color: var(--error-text); background: var(--error-bg); padding: .6rem; border-radius: 6px; margin: .5rem 0; }
+.msg     { margin-top: 1rem; }
+.insight { background: var(--brand-soft); border-left: 4px solid var(--brand); padding: .75rem 1rem; border-radius: 6px; margin: 1rem 0; }
+
+/* ---------- Tables ---------- */
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { padding: .65rem; text-align: left; border-bottom: 1px solid var(--line); }
+th { background: var(--brand-soft); color: var(--brand-dark); }
+tfoot th { background: var(--bg); color: var(--text); }
+td.empty-row { text-align: center; color: #999; padding: 1.25rem; }
+/* Label/value table, e.g. the read-only view of a completed appointment */
+table.details th { width: 160px; background: var(--brand-soft); }
+.table-scroll { overflow-x: auto; }
+.actions { white-space: nowrap; }
+.actions form { display: inline; }
+
+/* ---------- Status badges (all pages) ---------- */
+.badge {
+  display: inline-block; padding: .2rem .55rem; border-radius: 4px;
+  font-size: .78rem; font-weight: bold; text-transform: uppercase; letter-spacing: .02em;
+}
+.badge.pending   { background: #fff3cd; color: #856404; }
+.badge.confirmed { background: #d4edda; color: #155724; }
+.badge.completed { background: #cce5ff; color: #004085; }
+.badge.cancelled { background: #f8d7da; color: #721c24; }
+.badge.all       { background: var(--brand-border); color: var(--brand-dark); }   /* "All" in the Master Schedule status counts */
+.status-text { color: #999; font-style: italic; }   /* "Completed"/"Cancelled" instead of a button */
+/* "Needs attention": bookings whose therapist no longer offers that service */
+.attention { background: #fff7e6; border-left: 4px solid #f59e0b; color: #7a4a00; padding: .75rem 1rem; border-radius: 6px; margin: .5rem 0 1rem; }
+.attention a { color: #7a4a00; font-weight: bold; }
+.attention-tag { display: inline-block; margin-top: .2rem; font-size: .75rem; font-weight: bold; color: #92400e; background: #fef3c7; padding: .1rem .4rem; border-radius: 4px; }
+
+/* Account status (Staff and Customers pages) */
+/* (named account-* so they never clash with the "active" class used for a selected filter) */
+.badge.account-active   { background: #d4edda; color: #155724; }
+.badge.account-inactive { background: var(--grey-btn); color: #555; }
+tr.row-inactive td { color: #999; background: #fafafa; }
+
+/* Group of tick boxes, e.g. "Services they offer" on the Staff page */
+.checkbox-list { border: 1px solid var(--line); border-radius: var(--radius); padding: .5rem 1rem 1rem; margin: .5rem 0; }
+.checkbox-list legend { font-weight: 500; padding: 0 .3rem; }
+.checkbox-list label { display: inline-flex; align-items: center; gap: .4rem; margin: .4rem 1.25rem 0 0; font-weight: normal; }
+.checkbox-list input[type="checkbox"] { width: auto; margin: 0; }
+/* Schedules: day picker and preview take a full row inside the flex toolbar */
+.toolbar .day-picker, .toolbar .repeat-preview { flex: 1 1 100%; margin: 0; }
+.day-picker label { margin-right: .9rem; }
+
+/* ---------- KPI tiles ---------- */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.kpi { background: var(--brand-soft); padding: 1.2rem; border-radius: var(--radius); text-align: center; }
+.kpi span { display: block; font-size: 1.8rem; font-weight: bold; color: var(--brand-dark); }
+.kpi label { color: #555; font-size: .9rem; }
+
+/* ---------- Home page ---------- */
+.hero { text-align: center; padding: 3rem 1rem; background: linear-gradient(135deg, var(--brand-light), var(--brand)); color: #fff; }
+.hero h1 { color: #fff; font-size: 2.2rem; }
+/* Booking confirmation shown after the AJAX booking succeeds */
+.receipt { text-align: center; padding: 1.25rem; }
+.receipt-tick { color: var(--tick); font-size: 2.5rem; margin-bottom: .5rem; }
+.receipt h3 { color: var(--text); }
+.receipt p { color: var(--muted); }
+.receipt-details {
+  background: #f9f9f9; padding: 1.25rem; border-radius: var(--radius); text-align: left;
+  margin: 1.25rem 0; border-left: 5px solid var(--brand);
+}
+.receipt-details p { margin: .3rem 0; color: var(--text); }
+/* Free-time picker (assets/js/booking.js) */
+.slot-box  { margin: -.2rem 0 .6rem; }
+.slot-note { color: var(--muted); font-size: .9rem; margin: .3rem 0; }
+.slot-btn  {
+  background: var(--brand-soft); color: var(--brand-dark); border: 1px solid var(--brand-border); border-radius: 6px;
+  padding: .3rem .65rem; margin: .2rem .3rem .2rem 0; cursor: pointer; font-size: .9rem;
+}
+.slot-btn:hover, .slot-btn.selected { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+/* ---------- Contact Us ---------- */
+.contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+textarea { resize: vertical; font-family: inherit; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }   /* spam trap, off-screen */
+
+/* ---------- Customer portal ---------- */
+.portal-container { max-width: 1000px; margin: 2rem auto; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; padding: 0 1rem; }
+.sidebar, .main-content { background: var(--surface); padding: 20px; border-radius: 10px; box-shadow: var(--shadow); }
+.sidebar { flex: 0 0 300px; }
+.main-content { flex: 1 1 400px; }
+.main-content h2 { border-bottom: 2px solid var(--line); padding-bottom: 10px; }
+.profile-pic {
+  width: 80px; height: 80px; background: var(--brand); color: #fff; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: bold; margin: 0 auto 15px;
+}
+.sidebar-name { text-align: center; margin-bottom: 5px; }
+.sidebar p { margin-bottom: .75rem; }
+.divider { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
+.appt-card { border: 1px solid var(--line); padding: 15px; margin-bottom: 15px; border-radius: var(--radius); border-left: 5px solid var(--brand); }
+.appt-card.history { border-left-color: var(--input-border); background: #fafafa; }
+.appt-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.appt-head h4 { margin: 0; }
+.appt-card.history h4 { color: #555; }
+.appt-meta { margin: 10px 0 0; color: #555; }
+.appt-card.history .appt-meta { color: #777; font-size: .9rem; }
+
+/* ---------- Cancel confirmation pop-up (my-bookings.php) ---------- */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, .6);
+  z-index: 1000; justify-content: center; align-items: center;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--surface); padding: 30px; border-radius: 10px; width: min(350px, 90vw);
+  text-align: center; box-shadow: 0 4px 15px rgba(0, 0, 0, .2);
+}
+.modal-box h3 { margin-bottom: .5rem; }
+.modal-box p { color: var(--muted); margin-bottom: 25px; }
+.modal-buttons { display: flex; gap: 10px; justify-content: center; }
+.modal-buttons .btn { margin-top: 0; }
+
+/* ---------- Admin dashboard ---------- */
+.analytics-grid { display: flex; gap: 20px; margin-bottom: 30px; }
+.chart-card { flex: 1; background: var(--surface); padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); }
+/* Master Schedule: quick date buttons and clickable status counts */
+.quick-filters { margin: -.25rem 0 1rem; color: var(--muted); font-size: .9rem; }
+.quick-filters a {
+  display: inline-block; margin: .2rem .25rem 0 0; padding: .25rem .7rem; border-radius: 99px;
+  border: 1px solid var(--brand-border); background: var(--surface); color: var(--brand-dark); text-decoration: none;
+}
+.quick-filters a:hover, .quick-filters a.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+.status-counts { margin: .5rem 0; line-height: 2; }
+.status-counts .count-link { text-decoration: none; margin-right: .25rem; opacity: .75; }
+.status-counts .count-link:hover { opacity: 1; }
+.status-counts .count-link.active { opacity: 1; outline: 2px solid var(--brand); outline-offset: 1px; }
+/* Paging under long tables (includes/pagination.php): "Showing x–y of N" on the left, buttons on the right */
+.pagination-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; margin-top: 1rem; }
+.pagination { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem; }
+.pagination a, .pagination span {
+  min-width: 2.2rem; padding: .35rem .7rem; border-radius: 6px; text-align: center; text-decoration: none;
+  border: 1px solid var(--brand-border); color: var(--brand-dark); background: var(--surface);
+}
+.pagination a:hover      { background: var(--brand-soft); }
+.pagination .current     { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: bold; }
+.pagination .disabled    { color: #bbb; border-color: var(--line); }
+.pagination .gap         { border: none; background: none; color: var(--muted); min-width: auto; padding: .35rem .2rem; }
+
+/* ---------- Admin: schedules and staff services ---------- */
+.matrix th, .matrix td { text-align: center; }
+.matrix th:first-child, .matrix td:first-child { text-align: left; }
+.matrix input[type="checkbox"] { width: auto; transform: scale(1.3); cursor: pointer; }
+
+/* ---------- Report pages ---------- */
+.report-tabs { display: flex; flex-wrap: wrap; gap: .35rem; border-bottom: 2px solid var(--brand-line); margin-bottom: 1.25rem; }
+.report-tabs a {
+  padding: .5rem .9rem; border-radius: 6px 6px 0 0; text-decoration: none; color: var(--brand-dark);
+  font-weight: 500; margin-bottom: -2px; border-bottom: 2px solid transparent;
+}
+.report-tabs a:hover  { background: var(--brand-soft); }
+.report-tabs a.active { border-bottom-color: var(--brand); background: var(--brand-soft); }
+/* Utilisation bar: the width is set per row from the data */
+.meter { width: 100%; max-width: 120px; height: 8px; background: var(--brand-line); border-radius: 99px; overflow: hidden; margin-bottom: .2rem; }
+.meter span { display: block; height: 100%; background: var(--brand); }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+/* Peak-times heatmap: each cell's shade is set from the data (same purple as --brand) */
+.heatmap td, .heatmap th { text-align: center; min-width: 52px; }
+.heatmap td:first-child, .heatmap th:first-child { text-align: left; }
+.day-block { border-top: 1px solid var(--line); padding-top: .75rem; margin-top: 1rem; }
+.day-block h3 { margin-bottom: .25rem; }
+
+/* ---------- Printing (reports, day sheet) ---------- */
+@media print {
+  .site-header, .no-print, .btn, .report-tabs { display: none !important; }
+  .day-block { break-inside: avoid; }
+  .container { box-shadow: none; }
+}
